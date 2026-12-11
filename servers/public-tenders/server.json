@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jacob29-droid/public-tenders",
+  "title": "Public Tender Watch (EU TED + UK)",
+  "description": "New EU (TED) and UK (Find a Tender, Contracts Finder) public tenders, filtered by CPV and value",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/jacob29-droid/public-data-watch-mcp/tree/main/servers/public-tenders",
+  "repository": {
+    "url": "https://github.com/jacob29-droid/public-data-watch-mcp",
+    "source": "github",
+    "subfolder": "servers/public-tenders"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=jacob-droid/ted-tender-watch,jacob-droid/uk-tender-watch",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. 'Bearer <your Apify API token>'. Leave it out to sign in to Apify with OAuth instead.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
