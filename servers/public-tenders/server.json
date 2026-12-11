@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.jacob29-droid/public-tenders",
-  "title": "Public Tender Watch (EU TED + UK)",
-  "description": "New EU (TED) and UK (Find a Tender, Contracts Finder) public tenders, filtered by CPV and value",
-  "version": "1.0.0",
+  "title": "Public Tender Watch (EU TED, UK, US SAM.gov)",
+  "description": "New EU (TED), UK and US federal (SAM.gov) public tenders, filtered by CPV or NAICS code and value",
+  "version": "1.1.0",
   "websiteUrl": "https://github.com/jacob29-droid/public-data-watch-mcp/tree/main/servers/public-tenders",
   "repository": {
     "url": "https://github.com/jacob29-droid/public-data-watch-mcp",
@@ -13,7 +13,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.apify.com?tools=jacob-droid/ted-tender-watch,jacob-droid/uk-tender-watch",
+      "url": "https://mcp.apify.com?tools=jacob-droid/ted-tender-watch,jacob-droid/uk-tender-watch,jacob-droid/sam-gov-contract-watch",
       "headers": [
         {
           "name": "Authorization",

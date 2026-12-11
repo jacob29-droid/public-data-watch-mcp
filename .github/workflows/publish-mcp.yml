@@ -51,6 +51,20 @@ jobs:
           failed=0
           for f in servers/*/server.json; do
             echo "::group::$f"
+            # Only list servers whose Apify Actors are public in the Store.
+            url="$(jq -r '.remotes[0].url' "$f")"
+            private=""
+            for actor in $(echo "${url#*tools=}" | tr ',' ' '); do
+              actor_id="$(echo "$actor" | tr '/' '~')"
+              public="$(curl --silent --max-time 30 "https://api.apify.com/v2/acts/$actor_id" | jq -r '.data.isPublic // false')"
+              echo "$actor public: $public"
+              [ "$public" = "true" ] || private="$private $actor"
+            done
+            if [ -n "$private" ]; then
+              echo "::warning file=$f::Skipped, not public on Apify yet:$private"
+              echo "::endgroup::"
+              continue
+            fi
             if out="$(./mcp-publisher publish "$f" 2>&1)"; then
               echo "$out"
               echo "Published $f"
@@ -65,3 +79,9 @@ jobs:
             echo "::endgroup::"
           done
           exit $failed
+
+      - name: Show this repo's servers in the registry
+        if: always()
+        run: |
+          curl --silent --max-time 30 "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.jacob29-droid&limit=100" \
+            | jq -r '.servers[] | "\(.server.name) \(.server.version) \(._meta["io.modelcontextprotocol.registry/official"].status // "?") latest=\(._meta["io.modelcontextprotocol.registry/official"].isLatest // "?")"'

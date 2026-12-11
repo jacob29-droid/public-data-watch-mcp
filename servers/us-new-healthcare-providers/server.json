@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jacob29-droid/us-new-healthcare-providers",
+  "title": "NPI New Provider Watch - New US Healthcare Providers",
+  "description": "Newly registered US clinics, practices and clinicians from official CMS NPPES files, by specialty",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/jacob29-droid/public-data-watch-mcp/tree/main/servers/us-new-healthcare-providers",
+  "repository": {
+    "url": "https://github.com/jacob29-droid/public-data-watch-mcp",
+    "source": "github",
+    "subfolder": "servers/us-new-healthcare-providers"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=jacob-droid/npi-new-provider-watch",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. 'Bearer <your Apify API token>'. Leave it out to sign in to Apify with OAuth instead.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

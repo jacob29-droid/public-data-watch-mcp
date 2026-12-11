@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jacob29-droid/us-federal-contract-awards",
+  "title": "Federal Contract Awards Watch - USAspending",
+  "description": "New US federal contract awards and who won them, from the official USAspending.gov API",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/jacob29-droid/public-data-watch-mcp/tree/main/servers/us-federal-contract-awards",
+  "repository": {
+    "url": "https://github.com/jacob29-droid/public-data-watch-mcp",
+    "source": "github",
+    "subfolder": "servers/us-federal-contract-awards"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=jacob-droid/federal-contract-awards-watch",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. 'Bearer <your Apify API token>'. Leave it out to sign in to Apify with OAuth instead.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
