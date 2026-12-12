@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "FDA Device Clearance Watch output",
+  "description": "New FDA device decisions from this run are in the dataset. A run summary (counts of new and skipped decisions, the date window read, FDA data date, and whether the run covered the whole watch window) is in the OUTPUT record.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Device decisions",
+      "description": "510(k), De Novo and PMA decisions returned by this run (only new ones when watch mode is on).",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=decisions"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "JSON summary of the run, saved under the OUTPUT key.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

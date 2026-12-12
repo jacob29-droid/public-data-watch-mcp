@@ -1,0 +1,14 @@
+{
+  "_note": "Reference for Apify Console > Actor > Publication > Monetization > Pay per event. The platform does not read this file; enter these values in the Console.",
+  "apify-actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Charged once per run (Apify synthetic event, default price).",
+    "isPrimaryEvent": false
+  },
+  "apify-default-dataset-item": {
+    "eventTitle": "Device decision",
+    "eventDescription": "One new FDA device decision (510(k), De Novo or PMA) returned to the dataset.",
+    "eventPriceUsd": 0.004,
+    "isPrimaryEvent": true
+  }
+}

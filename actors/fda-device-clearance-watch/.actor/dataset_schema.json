@@ -1,0 +1,150 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "decisions": {
+      "title": "Device decisions",
+      "transformation": {
+        "fields": [
+          "changeType",
+          "decisionDate",
+          "source",
+          "submissionNumber",
+          "deviceName",
+          "applicant",
+          "country",
+          "productCode",
+          "deviceClass",
+          "panel",
+          "submissionType",
+          "reviewDays",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "changeType": {
+            "label": "Change",
+            "format": "text"
+          },
+          "decisionDate": {
+            "label": "Decision date",
+            "format": "date"
+          },
+          "source": {
+            "label": "Type",
+            "format": "text"
+          },
+          "submissionNumber": {
+            "label": "Number",
+            "format": "text"
+          },
+          "deviceName": {
+            "label": "Device",
+            "format": "text"
+          },
+          "applicant": {
+            "label": "Applicant",
+            "format": "text"
+          },
+          "country": {
+            "label": "Country",
+            "format": "text"
+          },
+          "productCode": {
+            "label": "Product code",
+            "format": "text"
+          },
+          "deviceClass": {
+            "label": "Class",
+            "format": "text"
+          },
+          "panel": {
+            "label": "Panel",
+            "format": "text"
+          },
+          "submissionType": {
+            "label": "Submission type",
+            "format": "text"
+          },
+          "reviewDays": {
+            "label": "Review days",
+            "format": "number"
+          },
+          "url": {
+            "label": "FDA record",
+            "format": "link"
+          }
+        }
+      }
+    },
+    "companies": {
+      "title": "Applicants and contacts",
+      "transformation": {
+        "fields": [
+          "applicant",
+          "contact",
+          "street",
+          "city",
+          "state",
+          "postalCode",
+          "country",
+          "deviceName",
+          "decisionDate",
+          "submissionNumber",
+          "documentUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "applicant": {
+            "label": "Applicant",
+            "format": "text"
+          },
+          "contact": {
+            "label": "Contact",
+            "format": "text"
+          },
+          "street": {
+            "label": "Street",
+            "format": "text"
+          },
+          "city": {
+            "label": "City",
+            "format": "text"
+          },
+          "state": {
+            "label": "State",
+            "format": "text"
+          },
+          "postalCode": {
+            "label": "Postal code",
+            "format": "text"
+          },
+          "country": {
+            "label": "Country",
+            "format": "text"
+          },
+          "deviceName": {
+            "label": "Device",
+            "format": "text"
+          },
+          "decisionDate": {
+            "label": "Decision date",
+            "format": "date"
+          },
+          "submissionNumber": {
+            "label": "Number",
+            "format": "text"
+          },
+          "documentUrl": {
+            "label": "Summary PDF",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

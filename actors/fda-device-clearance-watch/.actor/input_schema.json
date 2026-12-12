@@ -1,0 +1,215 @@
+{
+  "title": "FDA Device Clearance Watch input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "Decision types",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "510k",
+          "denovo",
+          "pma"
+        ],
+        "enumTitles": [
+          "510(k) clearances",
+          "De Novo grants",
+          "PMA approvals (original PMAs and supplements)"
+        ]
+      },
+      "default": [
+        "510k",
+        "denovo",
+        "pma"
+      ],
+      "prefill": [
+        "510k",
+        "denovo",
+        "pma"
+      ],
+      "description": "Which FDA device decisions to return. 510(k) clearances are by far the most common (about 3,000 a year); De Novo grants are novel low/moderate-risk devices; PMA approvals cover high-risk class III devices."
+    },
+    "productCodes": {
+      "title": "FDA product codes",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Three-letter FDA product codes to watch, e.g. QIH (AI radiology image processing), DQY (cardiac catheters), LLZ (radiology software), OLO (orthopedic stereotaxic instruments). Find codes in FDA's Product Classification database. Leave empty for all devices."
+    },
+    "applicants": {
+      "title": "Applicant companies",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Company names to watch (applicant field, phrase match, any of them), e.g. Medtronic, Siemens Healthineers, Abbott. Useful for competitor tracking."
+    },
+    "keywords": {
+      "title": "Device name keywords",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Words or phrases to find in the device trade name or the FDA generic device name, e.g. robot, artificial intelligence, catheter, insulin pump. Several entries are combined with OR."
+    },
+    "deviceClasses": {
+      "title": "Device class",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ],
+        "enumTitles": [
+          "Class I (low risk)",
+          "Class II (moderate risk)",
+          "Class III (high risk)"
+        ]
+      },
+      "description": "Keep only devices in these FDA risk classes."
+    },
+    "panels": {
+      "title": "Medical specialty panels",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "AN",
+          "CV",
+          "CH",
+          "DE",
+          "EN",
+          "GU",
+          "HO",
+          "HE",
+          "IM",
+          "MI",
+          "NE",
+          "OB",
+          "OP",
+          "OR",
+          "PA",
+          "PM",
+          "RA",
+          "SU",
+          "TX",
+          "MG"
+        ],
+        "enumTitles": [
+          "Anesthesiology",
+          "Cardiovascular",
+          "Clinical Chemistry",
+          "Dental",
+          "Ear, Nose, Throat",
+          "Gastroenterology, Urology",
+          "General Hospital",
+          "Hematology",
+          "Immunology",
+          "Microbiology",
+          "Neurology",
+          "Obstetrics/Gynecology",
+          "Ophthalmic",
+          "Orthopedic",
+          "Pathology",
+          "Physical Medicine",
+          "Radiology",
+          "General, Plastic Surgery",
+          "Clinical Toxicology",
+          "Medical Genetics"
+        ]
+      },
+      "description": "Keep only devices classified under (or reviewed by) these FDA advisory committee panels."
+    },
+    "countries": {
+      "title": "Applicant countries (510(k) and De Novo)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Two-letter country codes of the applicant, e.g. US, CN, DE, KR. Applies to 510(k) and De Novo; PMA records carry no country."
+    },
+    "clearanceTypes": {
+      "title": "510(k) types",
+      "type": "array",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Traditional",
+          "Special",
+          "Abbreviated",
+          "Direct",
+          "Dual Track"
+        ],
+        "enumTitles": [
+          "Traditional",
+          "Special (changes to own cleared device)",
+          "Abbreviated",
+          "Direct (De Novo)",
+          "Dual Track"
+        ]
+      },
+      "description": "Keep only these 510(k) submission types. Traditional 510(k)s are usually new products; Special 510(k)s are changes to a company's own cleared device."
+    },
+    "pmaScope": {
+      "title": "PMA records to include",
+      "type": "string",
+      "editor": "select",
+      "default": "major",
+      "enum": [
+        "originals",
+        "major",
+        "all"
+      ],
+      "enumTitles": [
+        "Original PMAs only (new high-risk devices)",
+        "Original PMAs + panel-track and 180-day supplements (new indications, major design changes)",
+        "Everything, including 30-day notices and manufacturing changes"
+      ],
+      "description": "PMA supplements are frequent (about 2,000 a year), most of them minor manufacturing changes. The default keeps new PMAs and the supplements that matter commercially."
+    },
+    "lookbackDays": {
+      "title": "Days to look back on the first run",
+      "type": "integer",
+      "default": 30,
+      "prefill": 30,
+      "minimum": 1,
+      "maximum": 3650,
+      "description": "The first run of a watch returns decisions dated in the last N days. Later runs return only decisions not returned before. openFDA publishes device decisions weekly, usually 1-2 weeks after the decision date, so 30 days is a good start."
+    },
+    "maxItems": {
+      "title": "Max results per run",
+      "type": "integer",
+      "default": 500,
+      "prefill": 500,
+      "minimum": 1,
+      "description": "Hard cap on results (and cost) per run. Anything not delivered comes back on the next run."
+    },
+    "watchMode": {
+      "title": "Watch mode (only new decisions)",
+      "type": "boolean",
+      "default": true,
+      "description": "Remember what was returned and give only decisions not seen in earlier runs. Turn off for a one-off search of the whole window."
+    },
+    "watchId": {
+      "title": "Watch ID",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional name for this watch's memory. Runs with the same Watch ID share memory; by default each set of filters has its own."
+    },
+    "resetWatch": {
+      "title": "Reset watch memory",
+      "type": "boolean",
+      "default": false,
+      "description": "Forget what earlier runs returned and start the watch again from Days to look back."
+    },
+    "openFdaApiKey": {
+      "title": "openFDA API key (optional)",
+      "type": "string",
+      "editor": "textfield",
+      "isSecret": true,
+      "description": "Not needed. A free openFDA key (open.fda.gov/apis/authentication) raises the daily request limit if you run many watches."
+    }
+  },
+  "required": []
+}
